@@ -463,6 +463,14 @@
     padding: 0.16rem 0.5rem;
     white-space: nowrap;
   }
+  .pub-meta {
+    font-size: 0.9rem;
+    color: var(--ink-3);
+    margin: -0.25rem 0 0.75rem;
+    max-width: 66ch;
+  }
+  .pub-meta .me { color: var(--ink-2); font-weight: 600; }
+  .pub-meta em { color: var(--ink-2); }
   .pub-sum {
     font-size: 0.99rem;
     color: var(--ink-2);
@@ -646,21 +654,54 @@
 
           <article class="pub">
             <div class="pub-top">
-              <h3>Frequency vs. Difficulty: Limits of Classifier-Side
-Objectives for Long-Tailed Linear Probing</h3>
-              <span class="badge">Completed &middot; Sept.-2026</span>
+              <h3>Frequency vs. Difficulty: Limits of Classifier-Side Objectives for Long-Tailed
+                Linear Probing</h3>
+              <span class="badge">Accepted &middot; ICMLANT 2026</span>
             </div>
-            <p class="pub-sum">A controlled study of eight long-tailed losses for linear probing on
-              Places-LT, with backbone, optimizer, and budget fixed so any gap traces to the
-              objective alone. Shows the strongest losses sit within seed noise of one another, and
-              that <strong>static frequency corrections structurally miss a set of
-              &ldquo;common-but-hard&rdquo; classes</strong> that a frequency-blind difficulty signal
-              partly recovers &mdash; at a measured cost to rare-but-easy classes.</p>
+            <p class="pub-meta"><span class="me">A. Ware</span>, M. Chandnani, and S. Shukla &middot;
+              <em>IEEE Intl. Conf. on Machine Learning and Applied Network Technologies (ICMLANT),
+              2026</em></p>
+            <p class="pub-sum">A controlled study of eight loss functions on Places-LT (365 classes)
+              with frozen ImageNet-pretrained AlexNet features, so any gap traces to the objective
+              alone. The objective by itself moves balanced accuracy by <strong>9.1 pts</strong>, yet
+              a 3-seed check shows the top three losses are tied, overturning the single-seed
+              ranking. Frequency-based corrections <strong>cannot, by construction, reach
+              &ldquo;common-but-hard&rdquo; classes</strong>: a frequency-blind difficulty-balanced
+              loss lifts their recall by +5.1 pts at a cost of &minus;11.8 pts on rare-but-easy
+              classes, and every loss leaves zero-recall classes &mdash; a representation-level
+              ceiling.</p>
             <div class="tags">
               <span class="tag">Long-tailed recognition</span>
               <span class="tag">Linear probing</span>
               <span class="tag">Loss functions</span>
               <span class="tag">Places-LT</span>
+            </div>
+          </article>
+
+          <article class="pub">
+            <div class="pub-top">
+              <h3>CATE-ISLE: Persistence-Defined Evidential Islands With Group-Calibrated Conformal
+                Prediction for Trustworthy Hyperspectral Image Classification</h3>
+              <span class="badge">Under review &middot; IEEE TGRS</span>
+            </div>
+            <p class="pub-meta"><span class="me">A. Ware</span>, Sowkarthika B, and R. Wadhvani
+              &middot; <em>IEEE Transactions on Geoscience and Remote Sensing (TGRS)</em></p>
+            <p class="pub-sum">An evidential spectral&ndash;spatial classifier built around
+              persistence-defined islands (superlevel-set persistent homology + ToMATo clustering),
+              fusing pixel, document, and spectrum evidence with Yager&rsquo;s rule so that
+              <strong>source conflict becomes explicit uncertainty</strong>. On spatially disjoint
+              splits (5 scenes &times; 5 seeds) against SSFTT, CEGCN, and MambaHSI, it is most accurate
+              on NEON IDTReeS tree species (<strong>54.7% OA, +4.6 pts</strong> over MambaHSI,
+              p&nbsp;=&nbsp;0.002) and second on Pavia U and WHU-Hi-LongKou; islands add 4.7&ndash;6.4
+              pts over pixel evidence alone. Group-calibrated conformal prediction <strong>meets the
+              0.95 coverage target on every scene</strong> (0.952&ndash;0.960 vs. 0.931&ndash;0.946
+              for pixel calibration), and the island-aggregated score shrinks prediction sets by
+              10&ndash;47%.</p>
+            <div class="tags">
+              <span class="tag">Hyperspectral imaging</span>
+              <span class="tag">Evidential deep learning</span>
+              <span class="tag">Topological data analysis</span>
+              <span class="tag">Conformal prediction</span>
             </div>
           </article>
 
